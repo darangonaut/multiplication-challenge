@@ -1,22 +1,534 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Multiplication Practice</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>Zábavná násobilka 🎉</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="favicon.png" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Fredoka', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      overflow: hidden;
+    }
+
+    .stars {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .star {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle 3s infinite;
+    }
+
+    @keyframes twinkle {
+
+      0%,
+      100% {
+        opacity: 0.3;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 1;
+        transform: scale(1.2);
+      }
+    }
+
+    .main-wrap {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 30px;
+      padding: 40px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      max-width: 600px;
+      width: 100%;
+      position: relative;
+      z-index: 1;
+    }
+
+    #score {
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 1.2rem;
+      color: #333;
+      background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+      padding: 20px;
+      border-radius: 20px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    #score span {
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: #d63031;
+    }
+
+    #problem {
+      text-align: center;
+      font-size: 4rem;
+      font-weight: 700;
+      margin: 40px 0;
+      color: #667eea;
+      animation: slideIn 0.5s ease-out;
+      text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    #options {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    button.button {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 600;
+      padding: 30px;
+      background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+      border: none;
+      border-radius: 20px;
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    button.button:hover {
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    button.button:active {
+      transform: translateY(-2px) scale(0.98);
+    }
+
+    button.button.correct {
+      background: linear-gradient(135deg, #00b894 0%, #00cec9 100%);
+      animation: correctPulse 0.5s ease;
+    }
+
+    button.button.wrong {
+      background: linear-gradient(135deg, #ff7675 0%, #d63031 100%);
+      animation: shake 0.5s ease;
+    }
+
+    @keyframes correctPulse {
+
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.1);
+      }
+    }
+
+    @keyframes shake {
+
+      0%,
+      100% {
+        transform: translateX(0);
+      }
+
+      25% {
+        transform: translateX(-10px);
+      }
+
+      75% {
+        transform: translateX(10px);
+      }
+    }
+
+    #js-setting {
+      background: linear-gradient(135deg, #a29bfe 0%, #6c5ce7 100%);
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      border-radius: 15px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      transition: all 0.3s ease;
+    }
+
+    #js-setting:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    #js-nastaveni {
+      text-align: center;
+    }
+
+    .field {
+      margin: 20px 0;
+    }
+
+    .label {
+      font-size: 1.5rem;
+      color: #333;
+      margin-bottom: 10px;
+      display: block;
+      font-weight: 600;
+    }
+
+    .input {
+      font-size: 2rem;
+      padding: 15px;
+      border: 3px solid #667eea;
+      border-radius: 15px;
+      width: 100%;
+      max-width: 200px;
+      text-align: center;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+    }
+
+    #js-save {
+      background: linear-gradient(135deg, #00b894 0%, #00cec9 100%);
+      color: white;
+      border: none;
+      padding: 15px 40px;
+      border-radius: 15px;
+      font-size: 1.3rem;
+      cursor: pointer;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      transition: all 0.3s ease;
+      margin-top: 20px;
+    }
+
+    #js-save:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      background: #f39c12;
+      position: absolute;
+      animation: confetti-fall 3s linear forwards;
+      z-index: 1000;
+    }
+
+    @keyframes confetti-fall {
+      to {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .message {
+      text-align: center;
+      font-size: 2rem;
+      font-weight: 700;
+      margin: 20px 0;
+      min-height: 50px;
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    .emoji-float {
+      position: fixed;
+      font-size: 3rem;
+      animation: floatUp 2s ease-out forwards;
+      pointer-events: none;
+      z-index: 1000;
+    }
+
+    @keyframes floatUp {
+      to {
+        transform: translateY(-200px);
+        opacity: 0;
+      }
+    }
+  </style>
 </head>
+
 <body>
-    <div class="streak">Streak: <span id="streakCount">0</span></div>
-    <div class="container">
-        <div class="box" id="box1" onclick="checkAnswer(1)">?</div>
-        <div class="box" id="box2" onclick="checkAnswer(2)">?</div>
-        <div class="box" id="box3" onclick="checkAnswer(3)">?</div>
-        <div class="box" id="box4" onclick="checkAnswer(4)">?</div>
+  <div class="stars" id="stars"></div>
+
+  <div class="main-wrap">
+    <div id="js-pocty" style="display: block;">
+      <div id="score">
+        🎯 Násobilka do <span id="js-show-max-number">10</span><br>
+        🔥 Aktuální série: <span id="score-number">0</span><br>
+        🏆 Rekord: <span id="score-max">0</span>
+      </div>
+
+      <div class="message" id="message"></div>
+
+      <div id="problem"></div>
+
+      <div id="options">
+        <button class="button" id="option1"></button>
+        <button class="button" id="option2"></button>
+        <button class="button" id="option3"></button>
+        <button class="button" id="option4"></button>
+      </div>
     </div>
-    <div class="question">
-        <span id="num1">?</span> x <span id="num2">?</span> =
+
+    <div id="js-nastaveni" style="display: none;">
+      <div class="field">
+        <label class="label">⚙️ Koncová hodnota násobilky</label>
+        <input class="input" type="number" id="max-number" value="10" min="2" max="20">
+      </div>
+      <button id="js-save">💾 Uložit</button>
     </div>
-    <script src="script.js"></script>
+
+    <button id="js-setting">⚙️ Nastavení</button>
+  </div>
+
+  <script>
+    // Create stars background
+    const starsContainer = document.getElementById('stars');
+    for (let i = 0; i < 50; i++) {
+      const star = document.createElement('div');
+      star.className = 'star';
+      star.style.width = Math.random() * 3 + 'px';
+      star.style.height = star.style.width;
+      star.style.left = Math.random() * 100 + '%';
+      star.style.top = Math.random() * 100 + '%';
+      star.style.animationDelay = Math.random() * 3 + 's';
+      starsContainer.appendChild(star);
+    }
+
+    var scoreContainer = document.getElementById("score-number");
+    var scoreMax = document.getElementById("score-max");
+    var maxNumber = document.getElementById("max-number");
+    var messageContainer = document.getElementById("message");
+
+    var score = 0;
+    var max = localStorage.getItem('max-score') || 0;
+    scoreMax.innerHTML = max;
+
+    // Load saved max number
+    var savedMax = localStorage.getItem('koniec');
+    if (savedMax) {
+      maxNumber.value = savedMax;
+      document.getElementById("js-show-max-number").innerHTML = savedMax;
+    }
+
+    const messages = {
+      correct: ["🎉 Skvělé!", "💪 Výborně!", "⭐ Perfektní!", "🚀 Úžasné!", "🌟 Super!", "👏 Bomba!", "🎊 Paráda!"],
+      wrong: ["💭 Zkus to znovu!", "🤔 Skoro to bylo!", "💪 Nevzdávej to!", "🌈 Příště to vyjde!"]
+    };
+
+    function showMessage(type) {
+      const msg = messages[type][Math.floor(Math.random() * messages[type].length)];
+      messageContainer.innerHTML = msg;
+      setTimeout(() => {
+        messageContainer.innerHTML = "";
+      }, 2000);
+    }
+
+    function createConfetti() {
+      const colors = ['#f39c12', '#e74c3c', '#3498db', '#2ecc71', '#9b59b6', '#1abc9c'];
+      for (let i = 0; i < 30; i++) {
+        setTimeout(() => {
+          const confetti = document.createElement('div');
+          confetti.className = 'confetti';
+          confetti.style.left = Math.random() * 100 + '%';
+          confetti.style.top = '-10px';
+          confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+          confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+          document.body.appendChild(confetti);
+          setTimeout(() => confetti.remove(), 3000);
+        }, i * 50);
+      }
+    }
+
+    function createEmojiFloat(emoji, x, y) {
+      const emojiEl = document.createElement('div');
+      emojiEl.className = 'emoji-float';
+      emojiEl.innerHTML = emoji;
+      emojiEl.style.left = x + 'px';
+      emojiEl.style.top = y + 'px';
+      document.body.appendChild(emojiEl);
+      setTimeout(() => emojiEl.remove(), 2000);
+    }
+
+    maxNumber.addEventListener("change", function () {
+      document.getElementById("js-show-max-number").innerHTML = maxNumber.value;
+    });
+
+    function generateMultiplicationProblem() {
+      var num1 = Math.floor(Math.random() * maxNumber.value) + 1;
+      var num2 = Math.floor(Math.random() * 10) + 1;
+      var result = num1 * num2;
+      return { problem: num1 + " × " + num2 + " = ?", result: result };
+    }
+
+    var problemContainer = document.getElementById("problem");
+    var problem = generateMultiplicationProblem();
+    problemContainer.innerHTML = problem.problem;
+
+    var buttons = [
+      document.getElementById("option1"),
+      document.getElementById("option2"),
+      document.getElementById("option3"),
+      document.getElementById("option4")
+    ];
+
+    function generateOptions() {
+      var incorrectAnswers = [
+        problem.result + Math.floor(Math.random() * 10) + 1,
+        problem.result - Math.floor(Math.random() * 10) - 1,
+        problem.result + Math.floor(Math.random() * 15) + 5
+      ];
+
+      // Make sure incorrect answers are different and positive
+      incorrectAnswers = incorrectAnswers.filter((ans, index, self) =>
+        ans > 0 && ans !== problem.result && self.indexOf(ans) === index
+      );
+
+      while (incorrectAnswers.length < 3) {
+        var newAns = problem.result + Math.floor(Math.random() * 20) - 10;
+        if (newAns > 0 && newAns !== problem.result && !incorrectAnswers.includes(newAns)) {
+          incorrectAnswers.push(newAns);
+        }
+      }
+
+      var allAnswers = [...incorrectAnswers, problem.result];
+      allAnswers.sort(() => Math.random() - 0.5);
+
+      buttons.forEach((btn, index) => {
+        btn.innerHTML = allAnswers[index];
+        btn.className = 'button';
+      });
+    }
+
+    generateOptions();
+
+    function checkAnswer(e) {
+      var button = e.target;
+      var answer = parseInt(button.innerHTML);
+
+      if (answer === problem.result) {
+        button.classList.add('correct');
+        score++;
+        scoreContainer.innerHTML = score;
+
+        showMessage('correct');
+        createConfetti();
+        createEmojiFloat('⭐', e.clientX, e.clientY);
+
+        if (score > max) {
+          max = score;
+          scoreMax.innerHTML = max;
+          localStorage.setItem('max-score', max);
+          showMessage('correct');
+        }
+
+        setTimeout(() => {
+          problem = generateMultiplicationProblem();
+          problemContainer.innerHTML = problem.problem;
+          generateOptions();
+        }, 1000);
+
+      } else {
+        button.classList.add('wrong');
+        score = 0;
+        scoreContainer.innerHTML = score;
+        showMessage('wrong');
+        createEmojiFloat('💭', e.clientX, e.clientY);
+
+        setTimeout(() => {
+          buttons.forEach(btn => btn.className = 'button');
+        }, 1000);
+      }
+    }
+
+    buttons.forEach(button => {
+      button.addEventListener("click", checkAnswer);
+    });
+
+    document.getElementById("js-setting").addEventListener("click", function () {
+      toggleSetting();
+    });
+
+    document.getElementById('js-save').addEventListener('click', function () {
+      localStorage.setItem('koniec', maxNumber.value);
+      document.getElementById("js-show-max-number").innerHTML = maxNumber.value;
+      toggleSetting();
+    });
+
+    function toggleSetting() {
+      var setting = document.getElementById("js-nastaveni");
+      var counts = document.getElementById("js-pocty");
+      if (setting.style.display === "none") {
+        setting.style.display = "block";
+        counts.style.display = "none";
+      } else {
+        setting.style.display = "none";
+        counts.style.display = "block";
+      }
+    }
+
+    // Service Worker registration
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('/sw.js').then(function (registration) {
+          console.log('ServiceWorker registration successful');
+        }, function (err) {
+          console.log('ServiceWorker registration failed: ', err);
+        });
+      });
+    }
+  </script>
 </body>
+
 </html>
