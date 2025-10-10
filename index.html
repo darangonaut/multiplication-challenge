@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
   <title>Zábavná násobilka 🎉</title>
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="favicon.png" />
@@ -23,7 +23,7 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 20px;
+      padding: 10px;
       overflow: hidden;
     }
 
@@ -61,36 +61,39 @@
     .main-wrap {
       background: rgba(255, 255, 255, 0.95);
       border-radius: 30px;
-      padding: 40px;
+      padding: 20px;
       box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
       max-width: 600px;
       width: 100%;
       position: relative;
       z-index: 1;
+      max-height: 95vh;
+      overflow-y: auto;
     }
 
     #score {
       text-align: center;
-      margin-bottom: 30px;
-      font-size: 1.2rem;
+      margin-bottom: 15px;
+      font-size: 0.9rem;
       color: #333;
       background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
-      padding: 20px;
-      border-radius: 20px;
+      padding: 12px;
+      border-radius: 15px;
       box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      line-height: 1.4;
     }
 
     #score span {
       font-weight: 700;
-      font-size: 1.5rem;
+      font-size: 1.2rem;
       color: #d63031;
     }
 
     #problem {
       text-align: center;
-      font-size: 4rem;
+      font-size: 2.5rem;
       font-weight: 700;
-      margin: 40px 0;
+      margin: 20px 0;
       color: #667eea;
       animation: slideIn 0.5s ease-out;
       text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.1);
@@ -111,33 +114,37 @@
     #options {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
-      margin-bottom: 30px;
+      gap: 12px;
+      margin-bottom: 15px;
     }
 
     button.button {
       font-family: 'Fredoka', sans-serif;
-      font-size: 2.5rem;
+      font-size: 1.8rem;
       font-weight: 600;
-      padding: 30px;
+      padding: 20px;
       background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
       border: none;
-      border-radius: 20px;
+      border-radius: 15px;
       color: white;
       cursor: pointer;
       transition: all 0.3s ease;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
       position: relative;
       overflow: hidden;
+      min-height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     button.button:hover {
-      transform: translateY(-5px) scale(1.05);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
     }
 
     button.button:active {
-      transform: translateY(-2px) scale(0.98);
+      transform: translateY(-1px) scale(0.98);
     }
 
     button.button.correct {
@@ -182,14 +189,18 @@
       background: linear-gradient(135deg, #a29bfe 0%, #6c5ce7 100%);
       color: white;
       border: none;
-      padding: 15px 30px;
-      border-radius: 15px;
-      font-size: 1.2rem;
+      padding: 12px 25px;
+      border-radius: 12px;
+      font-size: 1rem;
       cursor: pointer;
       font-family: 'Fredoka', sans-serif;
       font-weight: 600;
       box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
       transition: all 0.3s ease;
+      width: 100%;
+      max-width: 200px;
+      margin: 0 auto;
+      display: block;
     }
 
     #js-setting:hover {
@@ -206,7 +217,7 @@
     }
 
     .label {
-      font-size: 1.5rem;
+      font-size: 1.2rem;
       color: #333;
       margin-bottom: 10px;
       display: block;
@@ -214,12 +225,12 @@
     }
 
     .input {
-      font-size: 2rem;
-      padding: 15px;
+      font-size: 1.5rem;
+      padding: 12px;
       border: 3px solid #667eea;
-      border-radius: 15px;
+      border-radius: 12px;
       width: 100%;
-      max-width: 200px;
+      max-width: 150px;
       text-align: center;
       font-family: 'Fredoka', sans-serif;
       font-weight: 600;
@@ -229,15 +240,15 @@
       background: linear-gradient(135deg, #00b894 0%, #00cec9 100%);
       color: white;
       border: none;
-      padding: 15px 40px;
-      border-radius: 15px;
-      font-size: 1.3rem;
+      padding: 12px 30px;
+      border-radius: 12px;
+      font-size: 1.1rem;
       cursor: pointer;
       font-family: 'Fredoka', sans-serif;
       font-weight: 600;
       box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
       transition: all 0.3s ease;
-      margin-top: 20px;
+      margin-top: 15px;
     }
 
     #js-save:hover {
@@ -264,10 +275,10 @@
 
     .message {
       text-align: center;
-      font-size: 2rem;
+      font-size: 1.3rem;
       font-weight: 700;
-      margin: 20px 0;
-      min-height: 50px;
+      margin: 10px 0;
+      min-height: 35px;
       animation: fadeIn 0.5s ease;
     }
 
@@ -283,7 +294,7 @@
 
     .emoji-float {
       position: fixed;
-      font-size: 3rem;
+      font-size: 2.5rem;
       animation: floatUp 2s ease-out forwards;
       pointer-events: none;
       z-index: 1000;
@@ -293,6 +304,130 @@
       to {
         transform: translateY(-200px);
         opacity: 0;
+      }
+    }
+
+    /* Media queries pro iPhone SE2 a podobné malé displeje */
+    @media (max-width: 380px) {
+      body {
+        padding: 5px;
+      }
+
+      .main-wrap {
+        padding: 15px;
+        border-radius: 20px;
+        max-height: 98vh;
+      }
+
+      #score {
+        font-size: 0.8rem;
+        padding: 10px;
+        margin-bottom: 10px;
+      }
+
+      #score span {
+        font-size: 1rem;
+      }
+
+      #problem {
+        font-size: 2rem;
+        margin: 15px 0;
+      }
+
+      #options {
+        gap: 10px;
+        margin-bottom: 10px;
+      }
+
+      button.button {
+        font-size: 1.5rem;
+        padding: 15px;
+        min-height: 60px;
+        border-radius: 12px;
+      }
+
+      .message {
+        font-size: 1.1rem;
+        min-height: 30px;
+        margin: 8px 0;
+      }
+
+      #js-setting {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+      }
+
+      .emoji-float {
+        font-size: 2rem;
+      }
+    }
+
+    /* Pro velmi malé displeje */
+    @media (max-height: 670px) {
+      .main-wrap {
+        padding: 12px;
+      }
+
+      #score {
+        padding: 8px;
+        margin-bottom: 8px;
+        font-size: 0.75rem;
+      }
+
+      #score span {
+        font-size: 0.95rem;
+      }
+
+      #problem {
+        font-size: 1.8rem;
+        margin: 12px 0;
+      }
+
+      #options {
+        gap: 8px;
+      }
+
+      button.button {
+        font-size: 1.4rem;
+        padding: 12px;
+        min-height: 55px;
+      }
+
+      .message {
+        font-size: 1rem;
+        min-height: 25px;
+        margin: 6px 0;
+      }
+    }
+
+    /* Landscape orientace na malých displejích */
+    @media (max-height: 500px) and (orientation: landscape) {
+      .main-wrap {
+        max-height: 90vh;
+        padding: 10px;
+      }
+
+      #score {
+        font-size: 0.7rem;
+        padding: 6px;
+        margin-bottom: 5px;
+      }
+
+      #problem {
+        font-size: 1.5rem;
+        margin: 8px 0;
+      }
+
+      button.button {
+        font-size: 1.2rem;
+        padding: 10px;
+        min-height: 50px;
+      }
+
+      .message {
+        font-size: 0.9rem;
+        min-height: 20px;
+        margin: 4px 0;
       }
     }
   </style>
