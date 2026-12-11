@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html>
+<html lang="cs">
 
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Zábavná násobilka 🎉</title>
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="favicon.png" />
@@ -136,6 +136,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      touch-action: manipulation;
     }
 
     button.button:hover {
@@ -444,7 +445,7 @@
         🏆 Rekord: <span id="score-max">0</span>
       </div>
 
-      <div class="message" id="message"></div>
+      <div class="message" id="message" aria-live="polite"></div>
 
       <div id="problem"></div>
 
@@ -458,7 +459,7 @@
 
     <div id="js-nastaveni" style="display: none;">
       <div class="field">
-        <label class="label">⚙️ Koncová hodnota násobilky</label>
+        <label class="label" for="max-number">⚙️ Koncová hodnota násobilky</label>
         <input class="input" type="number" id="max-number" value="10" min="2" max="20">
       </div>
       <button id="js-save">💾 Uložit</button>
@@ -491,10 +492,18 @@
     scoreMax.innerHTML = max;
 
     // Load saved max number
+    // Range 2–20 (as the input's min/max). An empty, negative or zero value used to
+    // produce results <= 0 and the wrong-answer loop in generateOptions never ended.
+    function clampMax(value) {
+      var n = parseInt(value, 10);
+      if (!Number.isFinite(n)) return 10;
+      return Math.min(20, Math.max(2, n));
+    }
+
     var savedMax = localStorage.getItem('koniec');
     if (savedMax) {
-      maxNumber.value = savedMax;
-      document.getElementById("js-show-max-number").innerHTML = savedMax;
+      maxNumber.value = clampMax(savedMax);
+      document.getElementById("js-show-max-number").textContent = maxNumber.value;
     }
 
     const messages = {
@@ -537,11 +546,12 @@
     }
 
     maxNumber.addEventListener("change", function () {
-      document.getElementById("js-show-max-number").innerHTML = maxNumber.value;
+      maxNumber.value = clampMax(maxNumber.value);
+      document.getElementById("js-show-max-number").textContent = maxNumber.value;
     });
 
     function generateMultiplicationProblem() {
-      var num1 = Math.floor(Math.random() * maxNumber.value) + 1;
+      var num1 = Math.floor(Math.random() * clampMax(maxNumber.value)) + 1;
       var num2 = Math.floor(Math.random() * 10) + 1;
       var result = num1 * num2;
       return { problem: num1 + " × " + num2 + " = ?", result: result };
@@ -588,8 +598,14 @@
 
     generateOptions();
 
+    // Ignore clicks while the answer animation runs, otherwise repeated taps on the
+    // correct answer counted the streak several times for one problem.
+    var locked = false;
+
     function checkAnswer(e) {
-      var button = e.target;
+      if (locked) return;
+      locked = true;
+      var button = e.currentTarget;
       var answer = parseInt(button.innerHTML);
 
       if (answer === problem.result) {
@@ -612,6 +628,7 @@
           problem = generateMultiplicationProblem();
           problemContainer.innerHTML = problem.problem;
           generateOptions();
+          locked = false;
         }, 1000);
 
       } else {
@@ -623,6 +640,7 @@
 
         setTimeout(() => {
           buttons.forEach(btn => btn.className = 'button');
+          locked = false;
         }, 1000);
       }
     }
@@ -636,8 +654,9 @@
     });
 
     document.getElementById('js-save').addEventListener('click', function () {
+      maxNumber.value = clampMax(maxNumber.value);
       localStorage.setItem('koniec', maxNumber.value);
-      document.getElementById("js-show-max-number").innerHTML = maxNumber.value;
+      document.getElementById("js-show-max-number").textContent = maxNumber.value;
       toggleSetting();
     });
 

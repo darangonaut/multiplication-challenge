@@ -1,11 +1,12 @@
 # Multiplication Challenge
 
-A simple web-based application to help users practice and improve their multiplication skills.
+A simple web-based application (UI in Czech) to help kids practice the multiplication table: pick the right answer out of four.
 
 ## Features
 - Random multiplication questions
 - User-friendly interface
-- Score tracking
+- Current streak and best streak (saved in the browser)
+- Adjustable range (multiplication table up to 2–20)
 - Responsive design for desktop and mobile
 
 ## Getting Started
@@ -21,7 +22,8 @@ No installation or build steps are required.
 
 ## Project Structure
 - `index.html` - Main HTML file
-- `favicon.png` - Application icon
+- `favicon.png` - Application icon (also the apple-touch-icon)
+- `icon-192.png`, `icon-512.png` - PWA icons
 - `manifest.json` - Web app manifest for PWA support
 - `sw.js` - Service worker for offline capabilities
 
