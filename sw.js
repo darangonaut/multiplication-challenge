@@ -1,8 +1,11 @@
-const CACHE_NAME = 'nasobilka-v2.0';
+const CACHE_NAME = 'nasobilka-v2.1';
 const urlsToCache = [
   './',
   './index.html',
   './manifest.json',
+  './favicon.png',
+  './icon-192.png',
+  './icon-512.png',
   'https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap'
 ];
 
@@ -29,7 +32,9 @@ self.addEventListener('activate', function (event) {
     caches.keys().then(function (cacheNames) {
       return Promise.all(
         cacheNames.map(function (cacheName) {
-          if (cacheName !== CACHE_NAME) {
+          // Na GitHub Pages sdílí všechna repa jeden origin (Cache Storage),
+          // proto mažeme jen vlastní cache (prefix 'nasobilka-v')
+          if (cacheName.indexOf('nasobilka-v') === 0 && cacheName !== CACHE_NAME) {
             console.log('Service Worker: Mažu starou cache:', cacheName);
             return caches.delete(cacheName);
           }

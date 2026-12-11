@@ -2,20 +2,21 @@
   "name": "Zábavná násobilka pro děti",
   "short_name": "Násobilka",
   "description": "Interaktivní a zábavná násobilka pro procvičování matematiky",
-  "start_url": "./index.html",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "theme_color": "#667eea",
   "background_color": "#764ba2",
   "icons": [
     {
-      "src": "favicon.png",
+      "src": "icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "favicon.png",
+      "src": "icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
